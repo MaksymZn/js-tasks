@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Вектори</title>
+    <style>
+        body { transition: 0.5s; padding: 20px; font-family: sans-serif; }
+        .box { background: white; padding: 15px; border: 1px solid #000; display: inline-block; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Максим Зєнченко  Варіант: 5</h3>
+    Розмір: <input type="number" id="n" value="3">
+    <button onclick="create()">Створити</button>
+    
+    <div id="fields" style="margin: 10px 0;"></div>
+    <div id="controls" style="display:none;">
+        <input type="number" id="min" value="-5"> до <input type="number" id="max" value="5">
+        <input type="checkbox" id="int"> Цілі
+        <button onclick="fill()">A. Заповнити</button>
+        <button onclick="calc()">Розрахувати B-E</button>
+    </div>
+    <div id="res"></div>
+</div>
+
+<script>
+    function create() {
+        let n = document.getElementById('n').value;
+        let s = "";
+        for(let i=0; i<n; i++) s += `<input type="number" class="v" value="0" style="width:40px"> `;
+        document.getElementById('fields').innerHTML = s;
+        document.getElementById('controls').style.display = 'block';
+        document.body.style.backgroundColor = 'hsl(' + Math.random()*360 + ', 50%, 90%)';
+    }
+
+    function fill() {
+        let min = +document.getElementById('min').value;
+        let max = +document.getElementById('max').value;
+        let isInt = document.getElementById('int').checked;
+        let inputs = document.getElementsByClassName('v');
+        for(let i=0; i<inputs.length; i++) {
+            let val = Math.random() * (max - min) + min;
+            inputs[i].value = isInt ? Math.round(val) : val.toFixed(2);
+        }
+    }
+
+    function calc() {
+    let inputs = document.getElementsByClassName('v');
+    let arr = [];
+    for(let i = 0; i < inputs.length; i++) {
+        arr.push(Number(inputs[i].value));
+    }
+
+    let sumSq = 0;
+    for(let i = 0; i < arr.length; i++) {
+        sumSq = sumSq + (arr[i] * arr[i]);
+    }
+    let norm = Math.sqrt(sumSq);
+
+    let normVec = [];
+    for(let i = 0; i < arr.length; i++) {
+        normVec.push((arr[i] / norm).toFixed(2));
+    }
+
+    let count = 0;
+    for(let i = 0; i < arr.length; i++) {
+        if(arr[i] != 0) {
+            count = count + 1;
+        }
+    }
+
+    let sumVec = [];
+    for(let i = 0; i < arr.length; i++) {
+        sumVec.push(arr[i] + arr[i]);
+    }
+
+    let resDiv = document.getElementById('res');
+    resDiv.innerHTML = "<p>B. Норма: " + norm.toFixed(2) + "</p>" +
+                       "<p>C. Нормований: " + normVec.join(', ') + "</p>" +
+                       "<p>D. Ненульових: " + count + "</p>" +
+                       "<p>E. Сума: " + sumVec.join(', ') + "</p>";
+    
+    document.body.style.backgroundColor = 'hsl(' + Math.random() * 360 + ', 50%, 90%)';
+}
+</script>
+</body>
+</html>
